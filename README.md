@@ -22,7 +22,35 @@ If you'd rather save the image to a PNG file, add the filename at the end.
 clj -M src/main.clj output.png
 ```
 
+### Advanced Options
+
+You can see all available flags and options by running:
+
+```sh
+clj -M src/main.clj --help
+```
+
+You can customize the output width, height, or seed using command-line arguments:
+
+```sh
+# Generate a high-resolution 1920x1080 image with a specific seed
+clj -M src/main.clj -w 1920 -h 1080 -s 123456 output.png
+```
+
 ## 3. Try your favorite Tweegeemee Images
+
+You can download and render any image from Tweegeemee dynamically by passing its ID as the first argument:
+
+```sh
+# Fetch and show the image in a GUI window
+clj -M src/main.clj 260607_044420_D
+
+# Fetch and save the image to a file
+clj -M src/main.clj 260607_044420_D output.png
+```
+
+Alternatively, you can manually paste the Clojure code from the website:
+
 
 Go to https://www.tweegeemee.com, wander about to find your favorite image.  
 
