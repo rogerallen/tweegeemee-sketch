@@ -4,21 +4,19 @@ Quickly Make a Tweegeemee Image
 
 ## 1. Install Clojure
 
-See the playlist of [Clojure Zero To REPL Videos from ClojureTV](https://www.youtube.com/playlist?list=PLZdCLR02grLrV9DixP5NEMT7gNaUWMIOl). It has Linux, MacOS, Windows and Windows WSL videos.
+See the YouTube playlist [Clojure Zero To REPL Videos from ClojureTV](https://www.youtube.com/playlist?list=PLZdCLR02grLrV9DixP5NEMT7gNaUWMIOl) for instructions. It has Linux, MacOS, Windows and Windows WSL videos that walk you through installing Clojure and getting an IDE set up.
 
-Get to the point of running a clojure repl.  I'm going to give instructions for a bare terminal, not within VS Code, just for simplicity.  
+For simplicity, I'm going to give instructions below for a bare terminal, not for running within VS Code.  You'll just need `clojure` and `clj` on your PATH.  Feel free to use VS Code  and Calva, but if you find that confusing, you can ignore it for now.
 
-## 2. Create a minimal Clojure Project
+## 2. Run Clojure, See an Example
 
-Run the main code in the repo
+Run the main code in the repo to bring up a window showing an example tweegeemee image matching [this one](https://www.tweegeemee.com/i/260321_224437_C).
 
 ```sh
 clj -M src/main.clj
 ```
 
-Will bring up a window showing a tweegeemee image.
-
-If you'd rather see it as a PNG file, add the filename at the end.
+If you'd rather save the image to a PNG file, add the filename at the end.
 
 ```sh
 clj -M src/main.clj output.png
@@ -26,9 +24,9 @@ clj -M src/main.clj output.png
 
 ## 3. Try your favorite Tweegeemee Images
 
-Go to https://www.tweegeemee.com, wander about to find your favorite image.
+Go to https://www.tweegeemee.com, wander about to find your favorite image.  
 
-See this part of the `main.clj` file:
+See this part of the `main.clj` file for the region to update:
 
 ```clojure
 ;; Find images you like on https://www.tweegeemee.com/ and paste the code here to create your own artwork.
@@ -43,5 +41,6 @@ See this part of the `main.clj` file:
   )
 ```
 
-Go into an image page, add "/code" to the URL to see the code and copy-paste it into the `main.clj` file and comment out the other code.
+When you find an image you like, just add `/code` to the URL to display the the clojure code that creates it. Copy and paste that code into the `(def my-art ...` statement to assign the code to the variable `my-art`. Be sure to comment out (using `;;`) any other code inside that statement.  When you run the program `my-art` will be rendered.
 
+If you *really* want to match the original artwork, set the `random-seed` variable in the code to the value listed in the image's details on the website.  Otherwise it may only be close to the original, but not exactly the same.
